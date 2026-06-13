@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="description" content="Website listing kost dan kontrakan yang modern, responsif, dan mudah dipakai." />
+	<title>RuangNumpang - Listing Kost & Kontrakan</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<main class="page">
+		<header class="topbar">
+			<a class="brand" href="#daftar-kost" aria-label="RuangNumpang beranda">
+				<span class="brand-mark">RN</span>
+				<span>
+					<span class="brand-name">RuangNumpang</span>
+					<span class="brand-sub">Listing kost & kontrakan</span>
+				</span>
+			</a>
+			<span id="totalListing" class="sr-only" aria-hidden="true">0</span>
+			<div class="status-line" id="statusLine">Memuat data terbaik di sekitar kampus dan pusat kota.</div>
+		</header>
+
+		<section class="hero">
+			<article class="hero-card">
+				<span class="eyebrow">Kost pilihan mahasiswa</span>
+				<h1>Temukan tempat tinggal yang nyaman, cepat, dan jelas.</h1>
+				<p>
+					Halaman ini menampilkan daftar kost dan kontrakan dengan informasi harga, lokasi, fasilitas,
+					dan status ketersediaan. Semua data dimuat lewat <strong>fetch</strong> dari API publik agar lebih mendekati aplikasi nyata.
+				</p>
+				<div class="hero-actions">
+					<a class="button button-primary" href="#daftar-kost">Lihat daftar kost</a>
+					<a class="button button-ghost" href="#filters">Cari cepat</a>
+				</div>
+			</article>
+
+			<aside class="hero-side">
+				<article class="panel">
+					<div class="panel-head">
+						<div>
+							<h3 class="panel-title">Highlight minggu ini</h3>
+							<p class="panel-subtitle">Pilihan paling hemat dan paling dekat kampus.</p>
+						</div>
+					</div>
+					<div id="highlightCard" class="status-line">Menunggu data dimuat...</div>
+				</article>
+			</aside>
+		</section>
+
+		<section class="process-section" aria-label="Alur pemrosesan data">
+			<article class="process-panel">
+				<div class="panel-head">
+					<div>
+						<h2 class="panel-title">Proses pemuatan data</h2>
+						<p class="panel-subtitle">Data diambil, diproses, lalu dirender ke kartu listing.</p>
+					</div>
+				</div>
+				<div class="process-track">
+					<div class="process-row"><span>Mengambil data</span><strong id="processStage">Menyiapkan koneksi...</strong></div>
+					<div class="progress-shell" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+					<div class="process-row"><span>Status</span><strong id="processPercent">0%</strong></div>
+				</div>
+			</article>
+			<article class="process-panel">
+				<div class="panel-head">
+					<div>
+						<h2 class="panel-title">Apa yang ditampilkan</h2>
+						<p class="panel-subtitle">Tiap item punya foto, harga, fasilitas, dan status.</p>
+					</div>
+				</div>
+				<div class="process-grid">
+					<div class="process-step">
+						<div class="eyebrow" style="margin-bottom:0;">01</div>
+						<strong>Foto kamar</strong>
+						<p>Visual kamar membantu orang langsung melihat suasana ruangan.</p>
+					</div>
+					<div class="process-step">
+						<div class="eyebrow" style="margin-bottom:0;">02</div>
+						<strong>Data jelas</strong>
+						<p>Harga, lokasi, dan fasilitas ditulis agar mudah dibandingkan.</p>
+					</div>
+					<div class="process-step">
+						<div class="eyebrow" style="margin-bottom:0;">03</div>
+						<strong>Filter cepat</strong>
+						<p>Pencarian, tipe, dan urutan harga bikin browsing lebih praktis.</p>
+					</div>
+				</div>
+			</article>
+		</section>
+
+		<section class="panel booking-panel" aria-label="Status booking">
+			<div class="panel-head">
+				<div>
+					<h2 class="panel-title">Status booking kamu</h2>
+					<p class="panel-subtitle">Booking akan berubah menjadi diterima setelah kamu konfirmasi.</p>
+				</div>
+			</div>
+			<div class="booking-summary" id="bookingSummary">
+				<div>
+					<strong>Belum ada booking aktif</strong>
+					<p>Tekan tombol booking pada salah satu listing untuk memulai.</p>
+				</div>
+				<div class="badge">Menunggu aksi pengguna</div>
+			</div>
+		</section>
+
+		<section class="panel" id="filters">
+			<div class="panel-head">
+				<div>
+					<h2 class="panel-title">Filter daftar</h2>
+					<p class="panel-subtitle">Cari berdasarkan kata kunci, tipe, dan urutan harga.</p>
+				</div>
+			</div>
+			<div class="filters">
+				<input id="searchInput" class="search" type="search" placeholder="Cari nama kost, area, atau fasilitas..." aria-label="Cari listing kost" />
+				<select id="typeFilter" class="select" aria-label="Filter tipe kost">
+					<option value="all">Semua tipe</option>
+					<option value="Kost Putri">Kost Putri</option>
+					<option value="Kost Putra">Kost Putra</option>
+					<option value="Kontrakan Keluarga">Kontrakan Keluarga</option>
+				</select>
+				<select id="availabilityFilter" class="select" aria-label="Filter ketersediaan">
+					<option value="all">Semua status</option>
+					<option value="Tersedia">Tersedia</option>
+					<option value="Terisi sebagian">Terisi sebagian</option>
+				</select>
+				<select id="sortFilter" class="select" aria-label="Urutkan data">
+					<option value="recommended">Urutan rekomendasi</option>
+					<option value="lowest">Harga termurah</option>
+					<option value="highest">Harga tertinggi</option>
+				</select>
+			</div>
+		</section>
+
+		<section id="daftar-kost">
+			<div class="section-title">
+				<div>
+					<h2>Daftar Kost & Kontrakan</h2>
+					<p id="resultInfo">Mengambil data listing...</p>
+				</div>
+				<p id="listingCount">0 item</p>
+			</div>
+			<div id="listingGrid" class="grid" aria-live="polite"></div>
+		</section>
+
+		<footer class="footer">
+			Dibuat sebagai website listing kost/kontrakan dengan data yang diambil menggunakan fetch dari API publik.
+		</footer>
+	</main>
+
+	<div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+		<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+			<button class="modal-close" id="closeModalBtn" type="button" aria-label="Tutup modal">×</button>
+			<div class="modal-hero" id="modalHero">
+				<div>
+					<div class="eyebrow" id="modalType">Booking kost</div>
+					<h2 id="modalTitle">Nama listing</h2>
+					<p id="modalLocation">Alamat lengkap</p>
+				</div>
+				<div class="modal-price" id="modalPrice">Rp 0 / bulan</div>
+			</div>
+			<div class="modal-body">
+				<div class="modal-image-wrap">
+					<img id="modalImage" alt="Foto kamar" />
+					<div class="modal-gallery" id="modalGallery"></div>
+				</div>
+				<div class="modal-copy">
+					<div class="info-grid">
+						<div class="info-box">
+							<span>Rating</span>
+							<strong id="modalRating">0.0</strong>
+						</div>
+						<div class="info-box">
+							<span>Jarak</span>
+							<strong id="modalDistance">-</strong>
+						</div>
+						<div class="info-box">
+							<span>Status</span>
+							<strong id="modalStatus">-</strong>
+						</div>
+					</div>
+					<p id="modalDescription"></p>
+					<div class="address-card">
+						<div class="address-label">Alamat lengkap</div>
+						<div id="modalAddress"></div>
+					</div>
+					<div class="meta" id="modalFacilities"></div>
+					<div class="booking-form">
+						<label>
+							Nama kamu
+							<input id="bookerName" type="text" placeholder="Contoh: Andi" />
+						</label>
+						<label>
+							Nomor WhatsApp
+							<input id="bookerPhone" type="tel" placeholder="08xxxxxxxxxx" />
+						</label>
+						<label>
+							Catatan booking
+							<textarea id="bookerNote" rows="3" placeholder="Mau cek kamar hari Sabtu sore"></textarea>
+						</label>
+						<label class="agree-row">
+							<input id="agreeBooking" type="checkbox" />
+							<span>Saya setuju dengan harga, alamat, dan aturan kost/kontrakan ini.</span>
+						</label>
+					</div>
+				</div>
+			</div>
+			<div class="modal-actions">
+				<a class="button button-ghost" id="mapsLink" href="#" target="_blank" rel="noreferrer">Lihat di Maps</a>
+				<button class="button button-primary" id="confirmBookingBtn" type="button">Booking diterima</button>
+			</div>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>
